@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>查询部门</title>
+    <link rel="stylesheet" href="/layuiadmin/layui/css/layui.css">
+</head>
+<body>
+
+<div class="layui-container" style="padding: 20px;">
+    <h2>部门查询</h2>
+    <form class="layui-form" id="searchForm">
+        <div class="layui-form-item">
+            <label class="layui-form-label">部门ID</label>
+            <div class="layui-input-inline">
+                <input type="number" id="searchId" placeholder="请输入部门ID" class="layui-input">
+            </div>
+            <button type="button" class="layui-btn" id="searchBtn">查询</button>
+        </div>
+    </form>
+
+    <table class="layui-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>部门名称</th>
+        </tr>
+        </thead>
+        <tbody id="resultTable">
+        <!-- 查询结果插入这里 -->
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $('#searchBtn').click(function () {
+        const id = $('#searchId').val();  // 获取输入的部门ID
+
+        if (!id) {
+            alert('请输入部门ID');
+            return;
+        }
+
+        $.ajax({
+            url: '/department/get/' + id,  // 调用根据ID查询的接口
+            type: 'GET',
+            success: function (response) {
+                console.log('返回数据：', response);
+
+                if (response.code === 0 && response.department) {
+                    const dept = response.department;
+                    const tbody = $('#resultTable');
+                    tbody.empty(); // 清空原有内容
+
+                    const row = `<tr>
+                        <td>${dept.id}</td>
+                        <td>${dept.name}</td>
+                    </tr>`;
+                    tbody.append(row);
+                } else {
+                    alert('查询失败：' + response.msg);
+                }
+            },
+            error: function () {
+                alert('请求失败，请检查网络或后端服务是否可用');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

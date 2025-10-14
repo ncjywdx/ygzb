@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" th:href="@{/layuiadmin/layui/css/layui.css}" />
+</head>
+<body>
+<div class="layui-container" style="padding: 20px;">
+    <div class="layui-card">
+        <div class="layui-card-header">是否前往个人中心？</div>
+        <div class="layui-card-body">
+            <button id="btn-confirm" class="layui-btn layui-btn-normal">确认</button>
+            <button id="btn-cancel" class="layui-btn layui-btn-primary">取消</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/layuiadmin/layui/layui.js}"></script>
+<script>
+    layui.use([], function(){
+        // 确认按钮：发请求，然后跳转到 profile
+        document.getElementById('btn-confirm').addEventListener('click', function(){
+            fetch('/yemian/topassword', { method: 'POST' })
+                .then(r=>r.json())
+                .then(json=>{
+                    if(json.code===0){
+                        window.location.href = '/user/profile';
+                    } else {
+                        layui.layer.msg('操作失败：' + json.msg, {icon:2});
+                    }
+                })
+                .catch(()=>layui.layer.msg('网络异常',{icon:2}));
+        });
+        // 取消按钮：跳转到 welcome 页面
+        document.getElementById('btn-cancel').addEventListener('click', function(){
+            window.location.href = '';
+        });
+    });
+</script>
+</body>
+</html>

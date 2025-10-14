@@ -1,0 +1,19 @@
+server:
+  port: 9004
+spring:
+  application:
+    name: shop-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/sixsixsix?serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+mybatis-plus:
+  type-aliases-package: com.baidu.pojo
+  mapper-locations: classpath:/mappers/*.xml
+  configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
